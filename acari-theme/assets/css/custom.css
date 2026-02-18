@@ -1,0 +1,796 @@
+/* ==========================================================================
+   Acari Theme — Custom Styles (on top of Bootstrap 5)
+   ========================================================================== */
+
+/* ─── CSS Custom Properties (Brand Tokens) ──────────────────────────────── */
+
+:root {
+    --brand-navy: #0C1B32;
+    --brand-teal: #00B4A9;
+    --brand-orange: #EC7B57;
+    --brand-yellow: #F4B860;
+    --brand-dark-teal: #00927B;
+    --brand-teal-darker: #07686E;
+    --brand-orange-light: #F0995C;
+    --brand-red-dark: #943838;
+    --text-dark: #0C1B32;
+    --text-gray: #333333;
+    --bg-light: #F2F2F2;
+}
+
+/* ─── Typography ────────────────────────────────────────────────────────── */
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-dark);
+    font-weight: 300;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-dark);
+}
+
+/* ─── Global Utilities ──────────────────────────────────────────────────── */
+
+.font-black {
+    font-weight: 900;
+}
+
+.font-light {
+    font-weight: 300;
+}
+
+.font-bold {
+    font-weight: 700;
+}
+
+/* Custom border radius matching design */
+.rounded-design {
+    border-radius: 0 20px 0 20px;
+}
+
+/* ─── Buttons ───────────────────────────────────────────────────────────── */
+
+.btn-acari {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--brand-dark-teal);
+    border: 1px solid var(--brand-dark-teal);
+    color: #fff;
+    font-family: 'Inter', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.44px;
+    padding: 24px 32px;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-acari:hover {
+    background-color: var(--brand-teal);
+    color: #fff;
+}
+
+.btn-acari:active {
+    transform: scale(0.98);
+}
+
+/* ─── Site Header ───────────────────────────────────────────────────────── */
+
+.site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1030;
+    background: #fff;
+    display: flex;
+    justify-content: center;
+    padding: 20px 32px;
+}
+
+.site-header .header-logo img {
+    max-width: 400px;
+    height: auto;
+}
+
+.site-header .navbar {
+    padding: 0;
+}
+
+.site-header .nav-link {
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-dark);
+    padding: 8px 16px;
+}
+
+.site-header .nav-link:hover {
+    color: var(--brand-teal);
+}
+
+/* ─── Hero Section ──────────────────────────────────────────────────────── */
+
+.section-hero {
+    position: relative;
+    min-height: 100vh;
+    background-color: var(--brand-navy);
+    padding-top: 200px;
+    overflow: hidden;
+}
+
+.section-hero .hero-sidebar {
+    position: absolute;
+    left: 17px;
+    top: 17px;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(2px);
+    padding: 16px 10px;
+    border-radius: 0 0 10px 0;
+    z-index: 10;
+}
+
+.section-hero .hero-sidebar .sidebar-icon {
+    width: 38px;
+    height: 38px;
+    color: var(--brand-teal);
+}
+
+.section-hero .hero-content {
+    position: relative;
+    z-index: 5;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 400px 16px 128px;
+    color: #fff;
+}
+
+.section-hero .hero-content h1 {
+    font-size: 104px;
+    font-weight: 900;
+    line-height: 98px;
+    letter-spacing: -0.02em;
+    color: #fff;
+}
+
+.section-hero .hero-content .hero-subtitle {
+    font-size: 39px;
+    font-weight: 300;
+    line-height: normal;
+}
+
+.section-hero .hero-image {
+    position: absolute;
+    left: 50%;
+    top: 200px;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 2;
+}
+
+.section-hero .hero-image img {
+    width: 900px;
+    height: auto;
+}
+
+/* Decorative shapes behind hero */
+.section-hero .hero-shape {
+    position: absolute;
+    z-index: 1;
+}
+
+.section-hero .hero-shape--teal {
+    top: 0;
+    right: 0;
+    width: 45%;
+    height: 60%;
+    background: var(--brand-teal);
+    border-radius: 0 0 0 40px;
+}
+
+.section-hero .hero-shape--orange {
+    bottom: 15%;
+    left: 0;
+    width: 100px;
+    height: 200px;
+    background: var(--brand-orange);
+}
+
+/* ─── Introduction Section ──────────────────────────────────────────────── */
+
+.section-introduction {
+    background: #fff;
+    padding: 80px 16px;
+}
+
+.section-introduction .intro-headline {
+    font-size: 40px;
+    font-weight: 300;
+    line-height: 50px;
+    color: var(--text-dark);
+}
+
+.section-introduction .intro-body {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 28px;
+    color: var(--text-gray);
+}
+
+/* ─── Features Section ──────────────────────────────────────────────────── */
+
+.section-features {
+    background: #fff;
+    padding: 48px 16px;
+}
+
+.section-features .features-box {
+    border: 1px solid #000;
+    border-radius: 0 20px 0 20px;
+    padding: 40px 50px;
+}
+
+.section-features .feature-icon {
+    width: 53px;
+    height: 53px;
+    color: var(--brand-teal);
+}
+
+.section-features .feature-icon svg {
+    fill: var(--brand-teal);
+}
+
+.section-features .feature-title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 26px;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+/* ─── Brand Statement Section ───────────────────────────────────────────── */
+
+.section-brand-statement {
+    background: #fff;
+    padding: 80px 16px;
+}
+
+.section-brand-statement .brand-logo {
+    width: 124px;
+    height: 124px;
+}
+
+.section-brand-statement .brand-headline {
+    font-size: 54px;
+    line-height: 72px;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.section-brand-statement .brand-headline strong {
+    font-weight: 900;
+}
+
+.section-brand-statement .approach-box {
+    border: 1px solid var(--brand-orange);
+    border-radius: 0 20px 0 20px;
+    padding: 40px;
+    text-align: center;
+}
+
+.section-brand-statement .approach-title {
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--text-dark);
+}
+
+.section-brand-statement .approach-body {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 26px;
+    color: var(--text-gray);
+}
+
+/* ─── Pricing Header Section ────────────────────────────────────────────── */
+
+.section-pricing-header {
+    background-color: var(--brand-navy);
+    padding: 80px 16px;
+}
+
+.section-pricing-header h2 {
+    font-size: 74px;
+    font-weight: 900;
+    line-height: 92px;
+    color: #fff;
+}
+
+.section-pricing-header .pricing-description {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 30px;
+    color: #fff;
+}
+
+/* ─── Pricing Cards Section ─────────────────────────────────────────────── */
+
+.section-pricing-cards {
+    background: #fff;
+    padding: 80px 16px;
+}
+
+.section-pricing-cards .pricing-card {
+    border: 1px solid rgba(0, 0, 0, 0.2);
+    border-radius: 0 20px 0 20px;
+    padding: 30px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.section-pricing-cards .pricing-card .card-body-content {
+    flex: 1;
+}
+
+.section-pricing-cards .card-icon {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 30px;
+}
+
+.section-pricing-cards .card-title {
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 46px;
+    color: var(--text-dark);
+    margin-bottom: 30px;
+}
+
+.section-pricing-cards .card-subtitle {
+    font-size: 20px;
+    font-weight: 300;
+    color: var(--text-gray);
+    margin-bottom: 30px;
+}
+
+.section-pricing-cards .checklist-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 24px;
+}
+
+.section-pricing-cards .checklist-item:last-child {
+    margin-bottom: 0;
+}
+
+.section-pricing-cards .check-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 16px;
+    margin-top: 5px;
+}
+
+.section-pricing-cards .checklist-text {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 26px;
+    color: var(--text-gray);
+}
+
+.section-pricing-cards .timeline-box {
+    background: var(--bg-light);
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 30px;
+}
+
+.section-pricing-cards .timeline-icon {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+}
+
+.section-pricing-cards .timeline-label {
+    font-size: 14px;
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 26px;
+    color: var(--text-gray);
+}
+
+.section-pricing-cards .timeline-value {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 26px;
+    color: var(--text-gray);
+}
+
+/* ─── Included & Add-Ons Section ────────────────────────────────────────── */
+
+.section-included-addons {
+    background: #fff;
+    padding: 80px 16px;
+}
+
+.section-included-addons .included-addons-wrapper {
+    border-radius: 0 20px 0 20px;
+    overflow: hidden;
+    box-shadow: 0 0 44px rgba(0, 0, 0, 0.25);
+}
+
+.section-included-addons .included-section {
+    background: #fff;
+    padding: 50px;
+}
+
+.section-included-addons .addons-section {
+    background: var(--brand-navy);
+    padding: 50px;
+    color: #fff;
+}
+
+.section-included-addons .section-title {
+    font-size: 54px;
+    font-weight: 900;
+    line-height: normal;
+}
+
+.section-included-addons .section-subtitle {
+    font-size: 18px;
+    font-weight: 300;
+    line-height: 26px;
+}
+
+.section-included-addons .included-section .section-subtitle {
+    color: #000;
+}
+
+.section-included-addons .list-check-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    margin-bottom: 30px;
+}
+
+.section-included-addons .list-check-item:last-child {
+    margin-bottom: 0;
+}
+
+.section-included-addons .list-check-icon {
+    flex-shrink: 0;
+    width: 18px;
+    height: 16px;
+    margin-top: 5px;
+}
+
+.section-included-addons .list-check-text {
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 26px;
+    color: var(--text-gray);
+}
+
+.section-included-addons .addons-section .list-check-text {
+    color: #fff;
+}
+
+.section-included-addons .addons-note {
+    font-size: 14px;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 20px;
+    color: #fff;
+    text-align: center;
+}
+
+/* Plus icon for add-ons */
+.section-included-addons .list-plus-icon {
+    flex-shrink: 0;
+    width: 17.5px;
+    height: 17.5px;
+    margin-top: 5px;
+}
+
+/* ─── Contact Section ───────────────────────────────────────────────────── */
+
+.section-contact {
+    background: #fff;
+    padding: 80px 16px;
+}
+
+.section-contact h2 {
+    font-size: 62px;
+    font-weight: 900;
+    line-height: 83px;
+    color: var(--text-dark);
+    text-align: center;
+}
+
+.section-contact .contact-description {
+    font-size: 20px;
+    font-weight: 300;
+    line-height: 30px;
+    color: var(--text-gray);
+    text-align: center;
+}
+
+.section-contact .contact-description strong {
+    font-weight: 700;
+}
+
+.section-contact .contact-form-wrapper {
+    border: 1px solid var(--brand-teal);
+    border-radius: 0 20px 0 20px;
+    padding: 60px 50px;
+}
+
+.section-contact .form-label {
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #000;
+    margin-bottom: 7px;
+}
+
+.section-contact .form-control {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    padding: 18px 14px;
+    font-size: 16px;
+    font-weight: 400;
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.section-contact .form-control::placeholder {
+    color: rgba(0, 0, 0, 0.7);
+}
+
+.section-contact .form-control:focus {
+    border-color: var(--brand-teal);
+    box-shadow: 0 0 0 0.2rem rgba(0, 180, 169, 0.25);
+}
+
+/* Gravity Forms styling overrides to match theme */
+.section-contact .gform_wrapper .gfield_label {
+    font-size: 12px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    color: #000;
+}
+
+.section-contact .gform_wrapper input[type="text"],
+.section-contact .gform_wrapper input[type="email"],
+.section-contact .gform_wrapper input[type="tel"],
+.section-contact .gform_wrapper textarea {
+    border: 1px solid rgba(0, 0, 0, 0.5);
+    border-radius: 4px;
+    padding: 18px 14px;
+    font-size: 16px;
+}
+
+.section-contact .gform_wrapper .gform_button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--brand-dark-teal);
+    border: 1px solid var(--brand-dark-teal);
+    color: #fff;
+    font-size: 18px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 1.44px;
+    padding: 24px 32px;
+    border-radius: 10px;
+    box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.5);
+}
+
+/* ─── Footer ────────────────────────────────────────────────────────────── */
+
+.site-footer .footer-logo-section {
+    max-width: 485px;
+    margin: 0 auto;
+    padding: 10px 10px 40px;
+    border-bottom: 1px solid var(--brand-orange);
+}
+
+.site-footer .footer-logo img {
+    width: 100%;
+    height: auto;
+}
+
+.site-footer .footer-nav-menu {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    gap: 12px;
+}
+
+.site-footer .footer-nav-menu a {
+    color: var(--text-dark);
+    font-size: 16px;
+    font-weight: 400;
+    text-decoration: none;
+}
+
+.site-footer .footer-nav-menu a:hover {
+    color: var(--brand-teal);
+}
+
+.site-footer .footer-bottom {
+    background: var(--brand-navy);
+    padding: 10px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.site-footer .footer-bottom p,
+.site-footer .footer-bottom a {
+    font-size: 16px;
+    font-weight: 300;
+    line-height: 30px;
+    color: #fff;
+    margin: 0;
+    text-decoration: none;
+}
+
+.site-footer .footer-bottom a:hover {
+    color: var(--brand-teal);
+}
+
+.site-footer .footer-separator {
+    width: 1px;
+    height: 27px;
+    background: var(--brand-orange);
+}
+
+/* ─── Responsive ────────────────────────────────────────────────────────── */
+
+@media (max-width: 991.98px) {
+    .section-hero .hero-content h1 {
+        font-size: 64px;
+        line-height: 64px;
+    }
+
+    .section-hero .hero-content .hero-subtitle {
+        font-size: 28px;
+    }
+
+    .section-hero .hero-content {
+        padding-top: 300px;
+        padding-bottom: 80px;
+    }
+
+    .section-hero .hero-image img {
+        width: 600px;
+    }
+
+    .section-hero .hero-sidebar {
+        display: none;
+    }
+
+    .section-introduction .intro-headline {
+        font-size: 32px;
+        line-height: 42px;
+    }
+
+    .section-features .features-box {
+        flex-direction: column;
+        gap: 30px;
+        padding: 30px;
+    }
+
+    .section-brand-statement .brand-headline {
+        font-size: 36px;
+        line-height: 48px;
+    }
+
+    .section-pricing-header h2 {
+        font-size: 48px;
+        line-height: 58px;
+    }
+
+    .section-pricing-cards .card-title {
+        font-size: 28px;
+        line-height: 36px;
+    }
+
+    .section-included-addons .section-title {
+        font-size: 36px;
+    }
+
+    .section-contact h2 {
+        font-size: 42px;
+        line-height: 52px;
+    }
+
+    .site-header .header-logo img {
+        max-width: 280px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .section-hero .hero-content h1 {
+        font-size: 44px;
+        line-height: 48px;
+    }
+
+    .section-hero .hero-content .hero-subtitle {
+        font-size: 22px;
+    }
+
+    .section-hero .hero-image {
+        display: none;
+    }
+
+    .section-hero .hero-content {
+        padding-top: 180px;
+        padding-bottom: 60px;
+    }
+
+    .section-introduction .intro-headline {
+        font-size: 26px;
+        line-height: 36px;
+        margin-bottom: 24px;
+    }
+
+    .section-brand-statement .brand-headline {
+        font-size: 28px;
+        line-height: 38px;
+    }
+
+    .section-brand-statement .approach-box {
+        padding: 24px;
+    }
+
+    .section-pricing-header h2 {
+        font-size: 36px;
+        line-height: 44px;
+    }
+
+    .section-pricing-cards .card-title {
+        font-size: 24px;
+        line-height: 32px;
+    }
+
+    .section-included-addons .included-section,
+    .section-included-addons .addons-section {
+        padding: 30px;
+    }
+
+    .section-included-addons .section-title {
+        font-size: 28px;
+    }
+
+    .section-contact h2 {
+        font-size: 32px;
+        line-height: 42px;
+    }
+
+    .section-contact .contact-form-wrapper {
+        padding: 30px 20px;
+    }
+
+    .site-header .header-logo img {
+        max-width: 200px;
+    }
+
+    .site-footer .footer-bottom {
+        padding: 10px 20px;
+        gap: 10px;
+    }
+}
